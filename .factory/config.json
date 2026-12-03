@@ -438,5 +438,16 @@
     "members": 2,
     "blockQuorum": "any",
     "onUnavailable": "fail"
+  },
+  "rules": {
+    "enabled": true,
+    "discover": {
+      "maxRulesPerArea": 3
+    },
+    "approvals": {
+      "trustedAuthors": [
+        "armandodollia-slalom"
+      ]
+    }
   }
 }

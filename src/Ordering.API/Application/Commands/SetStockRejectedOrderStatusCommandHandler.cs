@@ -27,7 +27,11 @@ public class SetStockRejectedOrderStatusCommandHandler : IRequestHandler<SetStoc
             return false;
         }
 
-        orderToUpdate.SetCancelledStatusWhenStockIsRejected(command.OrderStockItems);
+        var rejectedProductNames = string.Join(", ", orderToUpdate.OrderItems
+            .Where(c => command.OrderStockItems.Contains(c.ProductId))
+            .Select(c => c.ProductName));
+
+        orderToUpdate.SetCancelledStatusWhenStockIsRejected(rejectedProductNames);
 
         return await _orderRepository.UnitOfWork.SaveEntitiesAsync(cancellationToken);
     }
