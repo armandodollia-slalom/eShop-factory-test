@@ -15,8 +15,11 @@ public class Order
 
     public Buyer Buyer { get; }
 
-    public OrderStatus OrderStatus { get; private set; }
-    
+    // The guarded state of RULE-1 (rules/): a private field with a getter, written only by the status methods.
+    private OrderStatus _orderStatus = OrderStatus.Submitted;
+
+    public OrderStatus OrderStatus => _orderStatus;
+
     public string Description { get; private set; }
 
     // Draft orders have this set to true. Currently we don't check anywhere the draft status of an Order, but we could do it if needed
@@ -29,7 +32,7 @@ public class Order
     // so OrderItems cannot be added from "outside the AggregateRoot" directly to the collection,
     // but only through the method OrderAggregateRoot.AddOrderItem() which includes behavior.
     private readonly List<OrderItem> _orderItems;
-   
+
     public IReadOnlyCollection<OrderItem> OrderItems => _orderItems.AsReadOnly();
 
     public int? PaymentId { get; private set; }
@@ -54,7 +57,6 @@ public class Order
     {
         BuyerId = buyerId;
         PaymentId = paymentMethodId;
-        OrderStatus = OrderStatus.Submitted;
         OrderDate = DateTime.UtcNow;
         Address = address;
 
@@ -95,13 +97,13 @@ public class Order
         BuyerId = buyerId;
         PaymentId = paymentId;
     }
-    
+
     public void SetAwaitingValidationStatus()
     {
         if (OrderStatus == OrderStatus.Submitted)
         {
             AddDomainEvent(new OrderStatusChangedToAwaitingValidationDomainEvent(Id, _orderItems));
-            OrderStatus = OrderStatus.AwaitingValidation;
+            _orderStatus = OrderStatus.AwaitingValidation;
         }
     }
 
@@ -111,7 +113,7 @@ public class Order
         {
             AddDomainEvent(new OrderStatusChangedToStockConfirmedDomainEvent(Id));
 
-            OrderStatus = OrderStatus.StockConfirmed;
+            _orderStatus = OrderStatus.StockConfirmed;
             Description = "All the items were confirmed with available stock.";
         }
     }
@@ -122,7 +124,7 @@ public class Order
         {
             AddDomainEvent(new OrderStatusChangedToPaidDomainEvent(Id, OrderItems));
 
-            OrderStatus = OrderStatus.Paid;
+            _orderStatus = OrderStatus.Paid;
             Description = "The payment was performed at a simulated \"American Bank checking bank account ending on XX35071\"";
         }
     }
@@ -134,7 +136,7 @@ public class Order
             StatusChangeException(OrderStatus.Shipped);
         }
 
-        OrderStatus = OrderStatus.Shipped;
+        _orderStatus = OrderStatus.Shipped;
         Description = "The order was shipped.";
         AddDomainEvent(new OrderShippedDomainEvent(this));
     }
@@ -147,23 +149,17 @@ public class Order
             StatusChangeException(OrderStatus.Cancelled);
         }
 
-        OrderStatus = OrderStatus.Cancelled;
+        _orderStatus = OrderStatus.Cancelled;
         Description = "The order was cancelled.";
         AddDomainEvent(new OrderCancelledDomainEvent(this));
     }
 
-    public void SetCancelledStatusWhenStockIsRejected(IEnumerable<int> orderStockRejectedItems)
+    public void SetCancelledStatusWhenStockIsRejected(string rejectedProductNames)
     {
         if (OrderStatus == OrderStatus.AwaitingValidation)
         {
-            OrderStatus = OrderStatus.Cancelled;
-
-            var itemsStockRejectedProductNames = OrderItems
-                .Where(c => orderStockRejectedItems.Contains(c.ProductId))
-                .Select(c => c.ProductName);
-
-            var itemsStockRejectedDescription = string.Join(", ", itemsStockRejectedProductNames);
-            Description = $"The product items don't have stock: ({itemsStockRejectedDescription}).";
+            _orderStatus = OrderStatus.Cancelled;
+            Description = $"The product items don't have stock: ({rejectedProductNames}).";
         }
     }
 
