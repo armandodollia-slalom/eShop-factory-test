@@ -146,16 +146,6 @@ public static class CatalogApi
             return problem;
         }
 
-        return await GetItemsPage(paginationRequest, services, name, type, brand);
-    }
-
-    private static async Task<Ok<PaginatedItems<CatalogItem>>> GetItemsPage(
-        PaginationRequest paginationRequest,
-        CatalogServices services,
-        string? name,
-        int[]? type,
-        int[]? brand)
-    {
         var pageSize = paginationRequest.PageSize;
         var pageIndex = paginationRequest.PageIndex;
 
@@ -365,17 +355,12 @@ public static class CatalogApi
         [AsParameters] CatalogServices services,
         [Description("The text string to use when search for related items in the catalog"), Required, MinLength(1)] string text)
     {
-        if (ValidatePageIndex(paginationRequest) is { } problem)
-        {
-            return problem;
-        }
-
         var pageSize = paginationRequest.PageSize;
         var pageIndex = paginationRequest.PageIndex;
 
         if (!services.CatalogAI.IsEnabled)
         {
-            return await GetItemsPage(paginationRequest, services, text, null, null);
+            return await GetItemsByNameFallback(paginationRequest, services, text);
         }
 
         // Create an embedding for the input search
@@ -383,7 +368,7 @@ public static class CatalogApi
 
         if (vector is null)
         {
-            return await GetItemsPage(paginationRequest, services, text, null, null);
+            return await GetItemsByNameFallback(paginationRequest, services, text);
         }
 
         // Get the total number of items
@@ -417,6 +402,16 @@ public static class CatalogApi
         }
 
         return TypedResults.Ok(new PaginatedItems<CatalogItem>(pageIndex, pageSize, totalItems, itemsOnPage));
+    }
+
+    private static async Task<Results<Ok<PaginatedItems<CatalogItem>>, ValidationProblem, RedirectToRouteHttpResult>> GetItemsByNameFallback(
+        PaginationRequest paginationRequest,
+        CatalogServices services,
+        string text)
+    {
+        var result = (await GetItemsByName(paginationRequest, services, text)).Result;
+
+        return result is Ok<PaginatedItems<CatalogItem>> items ? items : (ValidationProblem)result;
     }
 
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
