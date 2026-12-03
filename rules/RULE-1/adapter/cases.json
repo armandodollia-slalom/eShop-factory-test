@@ -1,0 +1,16 @@
+{
+  "rule": "RULE-1",
+  "start": "a new order (Order.NewDraft), status Submitted",
+  "maxOps": 12,
+  "ops": [
+    { "op": "setAwaitingValidation", "args": [] },
+    { "op": "setStockConfirmed", "args": [] },
+    { "op": "setPaid", "args": [] },
+    { "op": "setShipped", "args": [] },
+    { "op": "setCancelled", "args": [] },
+    {
+      "op": "setCancelledWhenStockIsRejected",
+      "args": [{ "name": "rejectedProductNames", "type": "string", "minLength": 0, "maxLength": 40 }]
+    }
+  ]
+}

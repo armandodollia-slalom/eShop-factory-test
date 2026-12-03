@@ -1,0 +1,16 @@
+{"id": "b-empty", "ops": []}
+{"id": "b-ship-from-stock-confirmed", "ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setShipped", "args": []}]}
+{"id": "b-ship-twice", "ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setShipped", "args": []}, {"op": "setShipped", "args": []}]}
+{"id": "b-cancel-paid", "ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setCancelled", "args": []}]}
+{"id": "b-cancel-shipped", "ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setShipped", "args": []}, {"op": "setCancelled", "args": []}]}
+{"id": "b-cancel-stock-confirmed", "ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setCancelled", "args": []}]}
+{"id": "b-cancel-twice", "ops": [{"op": "setCancelled", "args": []}, {"op": "setCancelled", "args": []}]}
+{"id": "b-cancelled-then-forward", "ops": [{"op": "setCancelled", "args": []}, {"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setShipped", "args": []}]}
+{"id": "b-stock-rejected-from-awaiting", "ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setCancelledWhenStockIsRejected", "args": ["Blizzard Rider"]}]}
+{"id": "b-stock-rejected-from-submitted", "ops": [{"op": "setCancelledWhenStockIsRejected", "args": [""]}]}
+{"id": "b-stock-rejected-from-stock-confirmed", "ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setCancelledWhenStockIsRejected", "args": ["a"]}]}
+{"id": "b-stock-rejected-from-paid", "ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setCancelledWhenStockIsRejected", "args": ["a"]}]}
+{"id": "b-skip-awaiting", "ops": [{"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}]}
+{"id": "b-pay-from-awaiting", "ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setPaid", "args": []}]}
+{"id": "b-backwards-after-paid", "ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}]}
+{"id": "b-throw-stops-case", "ops": [{"op": "setShipped", "args": []}, {"op": "setAwaitingValidation", "args": []}]}
