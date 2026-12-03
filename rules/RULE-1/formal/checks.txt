@@ -1,0 +1,6 @@
+Rule.starts_submitted Rule.StartsSubmitted
+Rule.only_allowed_moves Rule.OnlyAllowedMoves
+Rule.stock_rejected_cancel_only_from_awaiting_validation Rule.StockRejectedCancelOnlyFromAwaitingValidation
+Rule.paid_or_shipped_never_cancelled Rule.PaidOrShippedNeverCancelled
+Rule.shipped_only_from_paid Rule.ShippedOnlyFromPaid
+Rule.runs_stay_in_lifecycle Rule.RunsStayInLifecycle
