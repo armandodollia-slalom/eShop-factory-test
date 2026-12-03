@@ -6,10 +6,10 @@ plan-sha: 76830ad141e4
 verified-score: 10
 verified-at: "2026-12-03T06:37:47.221Z"
 verified-by: test-planner@7621e122/council
-automation-sha: 46a285dccf94
+automation-sha: 99c4e2fc771c
 automation-plan-sha: 76830ad141e4
 automation-score: 10
-automation-verified-at: "2026-12-03T09:25:44.511Z"
+automation-verified-at: "2026-12-03T09:53:15.004Z"
 ---
 # Test plan: BUG-60 [BE - Catalog API] - Asking the catalog for a page number that is negative or too large answers with a server error
 
