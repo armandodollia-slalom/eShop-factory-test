@@ -1,0 +1,31 @@
+{
+  "sequences": [
+    {
+      "weight": 3,
+      "length": [0, 12],
+      "ops": [
+        {"op": "setAwaitingValidation", "args": []},
+        {"op": "setStockConfirmed", "args": []},
+        {"op": "setPaid", "args": []},
+        {"op": "setShipped", "args": []},
+        {"op": "setCancelled", "args": []},
+        {"op": "setCancelledWhenStockIsRejected", "args": [{"pick": ["", "Blizzard Rider", "Roslyn Red Sheet, .NET Bot Black Hoodie"]}]}
+      ]
+    },
+    {
+      "weight": 2,
+      "length": [3, 10],
+      "ops": [
+        {"op": "setAwaitingValidation", "args": []},
+        {"op": "setAwaitingValidation", "args": []},
+        {"op": "setStockConfirmed", "args": []},
+        {"op": "setStockConfirmed", "args": []},
+        {"op": "setPaid", "args": []},
+        {"op": "setPaid", "args": []},
+        {"op": "setShipped", "args": []},
+        {"op": "setCancelled", "args": []},
+        {"op": "setCancelledWhenStockIsRejected", "args": [{"pick": ["Blizzard Rider"]}]}
+      ]
+    }
+  ]
+}

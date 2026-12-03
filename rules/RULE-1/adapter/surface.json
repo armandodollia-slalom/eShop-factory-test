@@ -1,0 +1,21 @@
+{
+  "class": "eShop.Ordering.Domain.AggregatesModel.OrderAggregate.Order",
+  "file": "src/Ordering.Domain/AggregatesModel/OrderAggregate/Order.cs",
+  "state": [
+    {
+      "file": "src/Ordering.Domain/AggregatesModel/OrderAggregate/Order.cs",
+      "symbol": "_orderStatus"
+    }
+  ],
+  "entryPoints": [
+    "static NewDraft()",
+    "get OrderStatus()",
+    "SetAwaitingValidationStatus()",
+    "SetStockConfirmedStatus()",
+    "SetPaidStatus()",
+    "SetShippedStatus()",
+    "SetCancelledStatus()",
+    "SetCancelledStatusWhenStockIsRejected(rejectedProductNames)"
+  ],
+  "trustedPackages": []
+}
