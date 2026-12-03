@@ -1,1 +1,6 @@
 {"ts":"2026-12-03T06:17:17.927Z","story":"BUG-60","kind":"lsp","worktree":"bug-60","missing":["csharp (all 1 leased language server slots are in use (/Users/armando.dollia/code/factory-dogfood/c48-wt/order (csharp)))"]}
+{"ts":"2026-12-03T06:32:39.994Z","story":"BUG-60","kind":"stack-slot","stage":"automation pass","slot":1,"waitedSec":1,"outcome":"leased","poolSize":null}
+{"ts":"2026-12-03T06:44:44.889Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":4}
+{"ts":"2026-12-03T06:50:04.424Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":4}
+{"ts":"2026-12-03T06:58:56.801Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":16}
+{"ts":"2026-12-03T07:03:38.556Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":14}

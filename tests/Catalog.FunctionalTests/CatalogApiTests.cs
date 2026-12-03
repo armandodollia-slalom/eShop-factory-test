@@ -4,7 +4,9 @@ using System.Net;
 using System.Text.Json;
 using Asp.Versioning;
 using Asp.Versioning.Http;
+using eShop.Catalog.API;
 using eShop.Catalog.API.Model;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -486,22 +488,118 @@ public sealed class CatalogApiTests : IClassFixture<CatalogApiFixture>
         Assert.Equal(HttpStatusCode.NotFound, deleteResponse.StatusCode);
     }
 
-    [Theory]
-    [InlineData(1.0)]
-    [InlineData(2.0)]
-    public async Task CatalogPaginationBeyondLastPageReturnsEmptyData(double version)
+    [Fact]
+    [Trait("Story", "BUG-60")]
+    [Trait("TestCase", "TC-BUG-60-01")]
+    public Task TC_BUG_60_01_V1ListWithNegativePageIndexAnswers400() =>
+        AssertPageIndexRejected(1.0, pageSize: 10, pageIndex: -1, CatalogApi.PageIndexBelowZeroMessage);
+
+    [Fact]
+    [Trait("Story", "BUG-60")]
+    [Trait("TestCase", "TC-BUG-60-02")]
+    public Task TC_BUG_60_02_V1ListWithOverflowingPageIndexAnswers400() =>
+        AssertPageIndexRejected(1.0, pageSize: 10, pageIndex: 300000000, CatalogApi.PageIndexTooLargeMessage);
+
+    [Fact]
+    [Trait("Story", "BUG-60")]
+    [Trait("TestCase", "TC-BUG-60-03")]
+    public Task TC_BUG_60_03_V2ListWithNegativePageIndexAnswers400() =>
+        AssertPageIndexRejected(2.0, pageSize: 10, pageIndex: -1, CatalogApi.PageIndexBelowZeroMessage);
+
+    [Fact]
+    [Trait("Story", "BUG-60")]
+    [Trait("TestCase", "TC-BUG-60-04")]
+    public Task TC_BUG_60_04_V2ListWithOverflowingPageIndexAnswers400() =>
+        AssertPageIndexRejected(2.0, pageSize: 10, pageIndex: 300000000, CatalogApi.PageIndexTooLargeMessage);
+
+    [Fact]
+    [Trait("Story", "BUG-60")]
+    [Trait("TestCase", "TC-BUG-60-05")]
+    public Task TC_BUG_60_05_V1ListWithPageIndexZeroAnswersFirstPage() =>
+        AssertFirstPageAnswered(1.0);
+
+    [Fact]
+    [Trait("Story", "BUG-60")]
+    [Trait("TestCase", "TC-BUG-60-06")]
+    public Task TC_BUG_60_06_V2ListWithPageIndexZeroAnswersFirstPage() =>
+        AssertFirstPageAnswered(2.0);
+
+    [Fact]
+    [Trait("Story", "BUG-60")]
+    [Trait("TestCase", "TC-BUG-60-07")]
+    public Task TC_BUG_60_07_V1ListPastLastPageAnswersEmptyPageWithRealCount() =>
+        AssertPageBeyondLastIsEmpty(1.0, pageSize: 10, pageIndex: 1000);
+
+    [Fact]
+    [Trait("Story", "BUG-60")]
+    [Trait("TestCase", "TC-BUG-60-08")]
+    public Task TC_BUG_60_08_V2ListPastLastPageAnswersEmptyPageWithRealCount() =>
+        AssertPageBeyondLastIsEmpty(2.0, pageSize: 10, pageIndex: 1000);
+
+    [Fact]
+    [Trait("Story", "BUG-60")]
+    [Trait("TestCase", "TC-BUG-60-09")]
+    public Task TC_BUG_60_09_ProductExactlyIntMaxAnswersEmptyPage() =>
+        AssertPageBeyondLastIsEmpty(1.0, pageSize: 1, pageIndex: int.MaxValue);
+
+    [Fact]
+    [Trait("Story", "BUG-60")]
+    [Trait("TestCase", "TC-BUG-60-10")]
+    public Task TC_BUG_60_10_ProductOnePastIntMaxAnswers400() =>
+        AssertPageIndexRejected(1.0, pageSize: 2, pageIndex: 1073741824, CatalogApi.PageIndexTooLargeMessage);
+
+    private async Task AssertPageIndexRejected(double version, int pageSize, int pageIndex, string expectedMessage)
     {
         var httpClient = CreateHttpClient(new ApiVersion(version));
 
         var response = await httpClient.GetAsync(
-            "/api/catalog/items?pageIndex=1000&pageSize=10",
+            $"/api/catalog/items?pageSize={pageSize}&pageIndex={pageIndex}",
             TestContext.Current.CancellationToken);
 
-        response.EnsureSuccessStatusCode();
-        var result = await response.Content.ReadFromJsonAsync<PaginatedItems<CatalogItem>>(
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+        var problem = await response.Content.ReadFromJsonAsync<HttpValidationProblemDetails>(
             _jsonSerializerOptions,
             TestContext.Current.CancellationToken);
-        Assert.Empty(result!.Data);
-        Assert.Equal(1000, result.PageIndex);
+        Assert.Equal([expectedMessage], problem!.Errors["pageIndex"]);
+    }
+
+    private async Task AssertFirstPageAnswered(double version)
+    {
+        var httpClient = CreateHttpClient(new ApiVersion(version));
+
+        var firstPage = await GetPage(httpClient, pageSize: 10, pageIndex: 0);
+        var secondRead = await GetPage(httpClient, pageSize: 10, pageIndex: 0);
+
+        Assert.Equal(0, firstPage.PageIndex);
+        Assert.Equal(10, firstPage.PageSize);
+        Assert.Equal(10, firstPage.Data.Count());
+        Assert.True(firstPage.Count > 0);
+        Assert.Equal(secondRead.Count, firstPage.Count);
+    }
+
+    private async Task AssertPageBeyondLastIsEmpty(double version, int pageSize, int pageIndex)
+    {
+        var httpClient = CreateHttpClient(new ApiVersion(version));
+
+        var baseline = await GetPage(httpClient, pageSize: 10, pageIndex: 0);
+        var page = await GetPage(httpClient, pageSize, pageIndex);
+
+        Assert.Equal(pageIndex, page.PageIndex);
+        Assert.Empty(page.Data);
+        Assert.True(page.Count > 0);
+        Assert.Equal(baseline.Count, page.Count);
+    }
+
+    private async Task<PaginatedItems<CatalogItem>> GetPage(HttpClient httpClient, int pageSize, int pageIndex)
+    {
+        var response = await httpClient.GetAsync(
+            $"/api/catalog/items?pageSize={pageSize}&pageIndex={pageIndex}",
+            TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var page = await response.Content.ReadFromJsonAsync<PaginatedItems<CatalogItem>>(
+            _jsonSerializerOptions,
+            TestContext.Current.CancellationToken);
+        return page!;
     }
 }

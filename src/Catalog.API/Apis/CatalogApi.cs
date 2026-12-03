@@ -177,13 +177,16 @@ public static class CatalogApi
         return TypedResults.Ok(new PaginatedItems<CatalogItem>(pageIndex, pageSize, totalItems, itemsOnPage));
     }
 
+    internal const string PageIndexBelowZeroMessage = "The page index must be 0 or more.";
+    internal const string PageIndexTooLargeMessage = "The page index is too large for the page size.";
+
     // The number of items to skip (pageSize * pageIndex) must fit in the int that Skip takes.
     private static ValidationProblem? ValidatePageIndex(PaginationRequest paginationRequest)
     {
         var error = paginationRequest.PageIndex < 0
-            ? "The page index must be 0 or more."
+            ? PageIndexBelowZeroMessage
             : (long)paginationRequest.PageSize * paginationRequest.PageIndex > int.MaxValue
-                ? "The page index is too large for the page size."
+                ? PageIndexTooLargeMessage
                 : null;
 
         return error is null

@@ -1,0 +1,4 @@
+description: BUG-60 catalog list page index validation; needs only the default demo catalog and an anonymous caller.
+extends: default
+
+# No extra rows: the case reads GET /api/catalog/items anonymously and the request is rejected before the catalog is queried.
