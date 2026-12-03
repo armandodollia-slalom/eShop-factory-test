@@ -6,3 +6,6 @@
 {"ts":"2026-12-03T07:03:38.556Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":14}
 {"ts":"2026-12-03T07:14:26.948Z","story":"BUG-60","kind":"stack-slot","stage":"pr-check fixer","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null}
 {"ts":"2026-12-03T07:24:02.399Z","story":"BUG-60","kind":"stack-slot","stage":"pr-check fixer","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null}
+{"ts":"2026-12-03T09:12:20.670Z","story":"BUG-60","kind":"stack-slot","stage":"automation pass","slot":1,"waitedSec":1,"outcome":"leased","poolSize":null}
+{"ts":"2026-12-03T09:19:09.503Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":4}
+{"ts":"2026-12-03T09:23:30.281Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":5}
