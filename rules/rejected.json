@@ -1,0 +1,30 @@
+[
+  {
+    "id": "RULE-2",
+    "title": "An order line always has at least one unit",
+    "text": "An order line must be created with more than zero units. Adding units to an existing line must never use a negative number.",
+    "area": [
+      "src/Ordering.Domain/AggregatesModel/OrderAggregate/OrderItem.cs"
+    ],
+    "by": "armandodollia-slalom",
+    "at": "2026-12-03T06:30:34.322Z",
+    "source": {
+      "kind": "codebase-pass",
+      "ref": "#386"
+    }
+  },
+  {
+    "id": "RULE-3",
+    "title": "A line's discount is never negative and never exceeds the line total",
+    "text": "The discount on an order line must be zero or more and must not be greater than unit price times units.",
+    "area": [
+      "src/Ordering.Domain/AggregatesModel/OrderAggregate/OrderItem.cs"
+    ],
+    "by": "armandodollia-slalom",
+    "at": "2026-12-03T06:30:34.322Z",
+    "source": {
+      "kind": "codebase-pass",
+      "ref": "#386"
+    }
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "path": "src/Ordering.Domain/AggregatesModel/OrderAggregate/Order.cs",
+    "why": "Holds the order status lifecycle (submitted, awaiting validation, stock confirmed, paid, shipped, cancelled), the order lines and the order total, which drive payment, stock and shipping."
+  },
+  {
+    "path": "src/Ordering.Domain/AggregatesModel/OrderAggregate/OrderItem.cs",
+    "why": "Order lines carry the unit price, units and discount: the money that makes up the order."
+  }
+]

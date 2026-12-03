@@ -1,0 +1,19 @@
+{
+  "RULE-1": {
+    "version": 1,
+    "tool": "lean",
+    "pack": "dotnet",
+    "hash": "7c91a6d3759df042b910074fbb2f3d4a57d4d0825f7c0c217f0a18db44bf9144",
+    "adapterHash": null,
+    "files": [
+      "lean-toolchain",
+      "checks.txt",
+      "Rule/Model.lean",
+      "Rule/Spec.lean"
+    ],
+    "textHash": "177241db1bd2de17a1681b1d31aa9b54f8ad93f0efed85d8af881a6514a36ef0",
+    "approvedBy": "armandodollia-slalom",
+    "approvedAt": "2026-12-03",
+    "review": 386
+  }
+}
