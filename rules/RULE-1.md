@@ -4,6 +4,8 @@ title: Order status only moves forward along the allowed lifecycle
 status: approved
 area:
   - src/Ordering.Domain/AggregatesModel/OrderAggregate/Order.cs
+  - src/Ordering.Domain/AggregatesModel/OrderAggregate/OrderStatus.cs
+  - src/Ordering.Domain/Exceptions/OrderingDomainException.cs
 enforcedAt:
   - src/Ordering.Domain/AggregatesModel/OrderAggregate/Order.cs:19
   - src/Ordering.Domain/AggregatesModel/OrderAggregate/Order.cs:103
@@ -25,6 +27,9 @@ history:
   - at: 2026-12-03
     by: armandodollia-slalom
     change: approved formal statement version 1 (7c91a6d3759d)
+  - at: 2026-12-03
+    by: armandodollia-slalom
+    change: "widened the area to OrderStatus.cs and OrderingDomainException.cs, the code the status methods run (the area rule)"
 approvedBy: armandodollia-slalom
 approvedAt: 2026-12-03
 review: 386
