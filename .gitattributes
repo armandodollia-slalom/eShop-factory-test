@@ -1,7 +1,9 @@
 ###############################################################################
-# Set default behavior to automatically normalize line endings.
+# Set default behavior to automatically normalize line endings, and check text out
+# as it is committed (LF): the proven rules' gate fails every rule while a git
+# attribute makes the checkout's bytes differ from the committed ones.
 ###############################################################################
-* text=auto
+* text=auto eol=lf
 *.sh text eol=lf
 
 ###############################################################################
