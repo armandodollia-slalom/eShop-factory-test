@@ -1,0 +1,31 @@
+{"ops": [{"op": "setStockConfirmed", "args": []}]}
+{"ops": [{"op": "setPaid", "args": []}]}
+{"ops": [{"op": "setCancelledWhenStockIsRejected", "args": ["Blizzard Rider"]}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setAwaitingValidation", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setPaid", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setShipped", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setCancelled", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setAwaitingValidation", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setStockConfirmed", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setShipped", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setCancelledWhenStockIsRejected", "args": ["Blizzard Rider"]}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setAwaitingValidation", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setStockConfirmed", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setPaid", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setCancelled", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setCancelledWhenStockIsRejected", "args": ["Blizzard Rider"]}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setShipped", "args": []}, {"op": "setAwaitingValidation", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setShipped", "args": []}, {"op": "setStockConfirmed", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setShipped", "args": []}, {"op": "setPaid", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setShipped", "args": []}, {"op": "setShipped", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setShipped", "args": []}, {"op": "setCancelled", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setPaid", "args": []}, {"op": "setShipped", "args": []}, {"op": "setCancelledWhenStockIsRejected", "args": ["Blizzard Rider"]}]}
+{"ops": [{"op": "setCancelled", "args": []}, {"op": "setAwaitingValidation", "args": []}]}
+{"ops": [{"op": "setCancelled", "args": []}, {"op": "setStockConfirmed", "args": []}]}
+{"ops": [{"op": "setCancelled", "args": []}, {"op": "setPaid", "args": []}]}
+{"ops": [{"op": "setCancelled", "args": []}, {"op": "setShipped", "args": []}]}
+{"ops": [{"op": "setCancelled", "args": []}, {"op": "setCancelled", "args": []}]}
+{"ops": [{"op": "setCancelled", "args": []}, {"op": "setCancelledWhenStockIsRejected", "args": ["Blizzard Rider"]}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setCancelledWhenStockIsRejected", "args": ["Blizzard Rider"]}, {"op": "setAwaitingValidation", "args": []}]}
+{"ops": [{"op": "setAwaitingValidation", "args": []}, {"op": "setStockConfirmed", "args": []}, {"op": "setCancelled", "args": []}, {"op": "setAwaitingValidation", "args": []}]}
+{"ops": [{"op": "setShipped", "args": []}, {"op": "setAwaitingValidation", "args": []}]}
