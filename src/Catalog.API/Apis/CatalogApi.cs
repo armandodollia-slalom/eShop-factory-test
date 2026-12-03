@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
@@ -125,7 +126,7 @@ public static class CatalogApi
     }
 
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
-    public static async Task<Ok<PaginatedItems<CatalogItem>>> GetAllItemsV1(
+    public static async Task<Results<Ok<PaginatedItems<CatalogItem>>, ValidationProblem>> GetAllItemsV1(
         [AsParameters] PaginationRequest paginationRequest,
         [AsParameters] CatalogServices services)
     {
@@ -133,13 +134,18 @@ public static class CatalogApi
     }
 
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
-    public static async Task<Ok<PaginatedItems<CatalogItem>>> GetAllItems(
+    public static async Task<Results<Ok<PaginatedItems<CatalogItem>>, ValidationProblem>> GetAllItems(
         [AsParameters] PaginationRequest paginationRequest,
         [AsParameters] CatalogServices services,
         [Description("The name of the item to return")] string? name,
         [Description("The types of items to return. Repeat the parameter to filter by multiple types.")] int[]? type,
         [Description("The brands of items to return. Repeat the parameter to filter by multiple brands.")] int[]? brand)
     {
+        if (ValidatePageIndex(paginationRequest) is { } problem)
+        {
+            return problem;
+        }
+
         var pageSize = paginationRequest.PageSize;
         var pageIndex = paginationRequest.PageIndex;
 
@@ -169,6 +175,26 @@ public static class CatalogApi
             .ToListAsync();
 
         return TypedResults.Ok(new PaginatedItems<CatalogItem>(pageIndex, pageSize, totalItems, itemsOnPage));
+    }
+
+    internal const string PageIndexBelowZeroMessage = "The page index must be 0 or more.";
+    internal const string PageIndexTooLargeMessage = "The page index is too large for the page size.";
+
+    // The number of items to skip (pageSize * pageIndex) must fit in the int that Skip takes.
+    private static ValidationProblem? ValidatePageIndex(PaginationRequest paginationRequest)
+    {
+        var error = paginationRequest.PageIndex < 0
+            ? PageIndexBelowZeroMessage
+            : (long)paginationRequest.PageSize * paginationRequest.PageIndex > int.MaxValue
+                ? PageIndexTooLargeMessage
+                : null;
+
+        return error is null
+            ? null
+            : TypedResults.ValidationProblem(new Dictionary<string, string[]>
+            {
+                [JsonNamingPolicy.CamelCase.ConvertName(nameof(PaginationRequest.PageIndex))] = [error]
+            });
     }
 
     public static async Task<Ok<CatalogFacets>> GetCatalogFacets(
@@ -281,7 +307,7 @@ public static class CatalogApi
     }
 
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
-    public static async Task<Ok<PaginatedItems<CatalogItem>>> GetItemsByName(
+    public static async Task<Results<Ok<PaginatedItems<CatalogItem>>, ValidationProblem>> GetItemsByName(
         [AsParameters] PaginationRequest paginationRequest,
         [AsParameters] CatalogServices services,
         [Description("The name of the item to return")] string name)
@@ -317,7 +343,7 @@ public static class CatalogApi
     }
 
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
-    public static async Task<Results<Ok<PaginatedItems<CatalogItem>>, RedirectToRouteHttpResult>> GetItemsBySemanticRelevanceV1(
+    public static async Task<Results<Ok<PaginatedItems<CatalogItem>>, ValidationProblem, RedirectToRouteHttpResult>> GetItemsBySemanticRelevanceV1(
         [AsParameters] PaginationRequest paginationRequest,
         [AsParameters] CatalogServices services,
         [Description("The text string to use when search for related items in the catalog")] string text)
@@ -327,7 +353,7 @@ public static class CatalogApi
     }
 
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
-    public static async Task<Results<Ok<PaginatedItems<CatalogItem>>, RedirectToRouteHttpResult>> GetItemsBySemanticRelevance(
+    public static async Task<Results<Ok<PaginatedItems<CatalogItem>>, ValidationProblem, RedirectToRouteHttpResult>> GetItemsBySemanticRelevance(
         [AsParameters] PaginationRequest paginationRequest,
         [AsParameters] CatalogServices services,
         [Description("The text string to use when search for related items in the catalog"), Required, MinLength(1)] string text)
@@ -337,7 +363,7 @@ public static class CatalogApi
 
         if (!services.CatalogAI.IsEnabled)
         {
-            return await GetItemsByName(paginationRequest, services, text);
+            return await GetItemsByNameFallback(paginationRequest, services, text);
         }
 
         // Create an embedding for the input search
@@ -345,7 +371,7 @@ public static class CatalogApi
 
         if (vector is null)
         {
-            return await GetItemsByName(paginationRequest, services, text);
+            return await GetItemsByNameFallback(paginationRequest, services, text);
         }
 
         // Get the total number of items
@@ -381,8 +407,18 @@ public static class CatalogApi
         return TypedResults.Ok(new PaginatedItems<CatalogItem>(pageIndex, pageSize, totalItems, itemsOnPage));
     }
 
+    private static async Task<Results<Ok<PaginatedItems<CatalogItem>>, ValidationProblem, RedirectToRouteHttpResult>> GetItemsByNameFallback(
+        PaginationRequest paginationRequest,
+        CatalogServices services,
+        string text)
+    {
+        var result = (await GetItemsByName(paginationRequest, services, text)).Result;
+
+        return result is Ok<PaginatedItems<CatalogItem>> items ? items : (ValidationProblem)result;
+    }
+
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
-    public static async Task<Ok<PaginatedItems<CatalogItem>>> GetItemsByBrandAndTypeId(
+    public static async Task<Results<Ok<PaginatedItems<CatalogItem>>, ValidationProblem>> GetItemsByBrandAndTypeId(
         [AsParameters] PaginationRequest paginationRequest,
         [AsParameters] CatalogServices services,
         [Description("The type of items to return")] int typeId,
@@ -392,7 +428,7 @@ public static class CatalogApi
     }
 
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest, "application/problem+json")]
-    public static async Task<Ok<PaginatedItems<CatalogItem>>> GetItemsByBrandId(
+    public static async Task<Results<Ok<PaginatedItems<CatalogItem>>, ValidationProblem>> GetItemsByBrandId(
         [AsParameters] PaginationRequest paginationRequest,
         [AsParameters] CatalogServices services,
         [Description("The brand of items to return")] int? brandId)

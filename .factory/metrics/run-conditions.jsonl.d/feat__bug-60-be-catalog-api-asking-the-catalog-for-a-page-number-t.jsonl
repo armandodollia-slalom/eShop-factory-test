@@ -1,0 +1,24 @@
+{"ts":"2026-12-03T06:17:17.927Z","story":"BUG-60","kind":"lsp","worktree":"bug-60","missing":["csharp (all 1 leased language server slots are in use (/Users/armando.dollia/code/factory-dogfood/c48-wt/order (csharp)))"]}
+{"ts":"2026-12-03T06:32:39.994Z","story":"BUG-60","kind":"stack-slot","stage":"automation pass","slot":1,"waitedSec":1,"outcome":"leased","poolSize":null}
+{"ts":"2026-12-03T06:44:44.889Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":4}
+{"ts":"2026-12-03T06:50:04.424Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":4}
+{"ts":"2026-12-03T06:58:56.801Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":16}
+{"ts":"2026-12-03T07:03:38.556Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":14}
+{"ts":"2026-12-03T07:14:26.948Z","story":"BUG-60","kind":"stack-slot","stage":"pr-check fixer","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null}
+{"ts":"2026-12-03T07:24:02.399Z","story":"BUG-60","kind":"stack-slot","stage":"pr-check fixer","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null}
+{"ts":"2026-12-03T09:12:20.670Z","story":"BUG-60","kind":"stack-slot","stage":"automation pass","slot":1,"waitedSec":1,"outcome":"leased","poolSize":null}
+{"ts":"2026-12-03T09:19:09.503Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":4}
+{"ts":"2026-12-03T09:23:30.281Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":5}
+{"ts":"2026-12-03T09:34:52.847Z","story":"BUG-60","kind":"stack-slot","stage":"pr-check fixer","slot":1,"waitedSec":1,"outcome":"leased","poolSize":null}
+{"ts":"2026-12-03T09:38:25.822Z","story":"BUG-60","kind":"stack-slot","stage":"automation pass","slot":1,"waitedSec":1,"outcome":"leased","poolSize":null}
+{"ts":"2026-12-03T09:41:30.845Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":15}
+{"ts":"2026-12-03T09:46:31.726Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":4}
+{"ts":"2026-12-03T09:51:14.981Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":5}
+{"ts":"2026-12-03T09:58:34.181Z","story":"BUG-60","kind":"stack-slot","stage":"pr-check fixer","slot":1,"waitedSec":1,"outcome":"leased","poolSize":null}
+{"ts":"2026-12-03T10:00:31.122Z","story":"BUG-60","kind":"stack-slot","stage":"automation pass","slot":1,"waitedSec":1,"outcome":"leased","poolSize":null}
+{"ts":"2026-12-03T10:02:10.835Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":9}
+{"ts":"2026-12-03T10:07:06.841Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":4}
+{"ts":"2026-12-03T10:14:44.981Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":4}
+{"ts":"2026-12-03T10:21:20.700Z","story":"BUG-60","kind":"stack-slot","stage":"automation pass","slot":1,"waitedSec":1,"outcome":"leased","poolSize":null}
+{"ts":"2026-12-03T10:22:20.149Z","story":"BUG-60","kind":"stack-slot","stage":"precheck","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null,"held":true,"upSec":9}
+{"ts":"2026-12-03T10:26:00.907Z","story":"BUG-60","kind":"stack-slot","stage":"pr-check fixer","slot":1,"waitedSec":0,"outcome":"leased","poolSize":null}
