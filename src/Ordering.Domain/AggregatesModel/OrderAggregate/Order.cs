@@ -143,8 +143,7 @@ public class Order
 
     public void SetCancelledStatus()
     {
-        if (OrderStatus == OrderStatus.Paid ||
-            OrderStatus == OrderStatus.Shipped)
+        if (OrderStatus == OrderStatus.Shipped)
         {
             StatusChangeException(OrderStatus.Cancelled);
         }
