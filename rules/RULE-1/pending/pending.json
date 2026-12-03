@@ -1,0 +1,17 @@
+{
+  "rule": "RULE-1",
+  "tool": "lean",
+  "spec": "Rule/Spec.lean",
+  "hash": "7c91a6d3759df042b910074fbb2f3d4a57d4d0825f7c0c217f0a18db44bf9144",
+  "adapterHash": null,
+  "files": [
+    "lean-toolchain",
+    "checks.txt",
+    "Rule/Model.lean",
+    "Rule/Spec.lean"
+  ],
+  "textHash": "177241db1bd2de17a1681b1d31aa9b54f8ad93f0efed85d8af881a6514a36ef0",
+  "readBack": "An order has one of six statuses: Submitted, AwaitingValidation, StockConfirmed, Paid, Shipped, Cancelled, and every new order starts as Submitted. The six Order methods that set the status are modelled exactly: each call either throws (status untouched), leaves the status as it was, or changes it. The statement says: (1) a new order's status is Submitted; (2) every change a single call makes is one of Submitted->AwaitingValidation, AwaitingValidation->StockConfirmed, StockConfirmed->Paid, Paid->Shipped, or Submitted/AwaitingValidation/StockConfirmed->Cancelled (Cancelled may be set again on an already-cancelled order); (3) the stock-rejected cancellation changes the status only when it was AwaitingValidation; (4) starting from Paid or Shipped, no sequence of calls ever ends in Cancelled; (5) marking shipped succeeds only from Paid, and no call turns any status other than Paid into Shipped; (6) every status a new order can reach through any sequence of calls is reachable through the allowed moves alone. Calls that do not apply to the current status are allowed to do nothing (they are no-ops, not errors), and Cancelled and Shipped are final. Only the status is modelled: descriptions, domain events and the order's other fields are not. The model covers the status methods of Order.cs; it does not cover writes to the status from outside those methods (for example by EF Core when loading an order).",
+  "assumptions": [],
+  "at": "2026-12-03T06:05:26.052Z"
+}

@@ -1,0 +1,28 @@
+{
+  "rule": "RULE-3",
+  "tool": "lean",
+  "spec": "Rule/Spec.lean",
+  "hash": "80f007f3626db17dd85a63c4dbac981c5ad6c3dcd939987531f2fe26e6db350a",
+  "adapterHash": null,
+  "files": [
+    "lean-toolchain",
+    "checks.txt",
+    "Rule/Model.lean",
+    "Rule/Spec.lean"
+  ],
+  "textHash": "20639bc273a7fa18aab7d855812ac0fa97e6dde35b238131561a981bb148c483",
+  "readBack": "An order line is valid when its discount is zero or more and at most its unit price times its units. 1) Whenever the OrderItem constructor succeeds (does not throw), the new line's discount is zero or more. This is expected to be false as the code stands: the constructor checks only that units is positive and that unit price times units is not below the discount, so a discount of -1 on a line priced 10 with 1 unit is accepted; the refutation is listed too. 2) Whenever the constructor succeeds, the new line's discount is at most unit price times units. 3) Whenever SetNewDiscount succeeds, the line's discount is zero or more. 4) Whenever SetNewDiscount succeeds on a valid line, the new discount is still at most unit price times units. This is expected to be false: SetNewDiscount checks only that the discount is not negative, so a line priced 10 with 1 unit accepts a discount of 11; the refutation is listed too (Order.AddOrderItem calls it only with a higher discount than the current one, which does not prevent this). 5) If a valid line has at least one unit (A2) and AddUnits succeeds, the line is still valid, provided the new unit count fits in a C# int (A1). 6) Without A1 the same claim is stated for any valid line with at least one unit whose Units is a valid int; it is expected to be false, because Units += units is unchecked int arithmetic and wraps to a negative number past 2147483647 (for example a line priced 1 with 2147483647 units and discount 1, plus 1 unit, gets -2147483648 units and a negative line total below the discount), so the refutation is listed too. Modelling notes: the C# decimal price and discount are modelled as exact integers counting one common smallest decimal step; the comparison of discount with unit price times an integer unit count is unchanged by that scaling, but decimal rounding and decimal overflow (which throws, so it can only make the constructor reject more) are not modelled. Inputs are unbounded integers, a superset of what C# can pass. Only the three OrderItem operations are modelled; the EF Core materialisation through the protected parameterless constructor is not.",
+  "assumptions": [
+    {
+      "formal": "A1",
+      "text": "The line's current Units plus the units being added is at most 2147483647, the largest C# int, so the addition does not wrap around.",
+      "enforced": "no: OrderItem.AddUnits only rejects negative counts and the project does not enable checked arithmetic; Order.AddOrderItem passes the count through unchanged."
+    },
+    {
+      "formal": "A2",
+      "text": "The line has more than zero units before units are added to it.",
+      "enforced": "yes for lines built by the constructor (OrderItem.cs:25 rejects units <= 0), and AddUnits keeps it only under A1 (RULE-2); not enforced for lines loaded from the database."
+    }
+  ],
+  "at": "2026-12-03T06:12:52.452Z"
+}

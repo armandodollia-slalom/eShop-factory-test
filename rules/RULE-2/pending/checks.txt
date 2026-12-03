@@ -1,0 +1,5 @@
+Rule.create_has_unit Rule.CreateHasUnit
+Rule.addUnits_rejects_negative Rule.AddUnitsRejectsNegative
+Rule.addUnits_keeps_unit Rule.AddUnitsKeepsUnit
+Rule.addUnits_keeps_unit_unbounded Rule.AddUnitsKeepsUnitUnbounded
+Rule.addUnits_keeps_unit_unbounded_false not Rule.AddUnitsKeepsUnitUnbounded

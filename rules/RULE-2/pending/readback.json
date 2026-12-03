@@ -1,0 +1,10 @@
+{
+  "readBack": "1) Whenever the OrderItem constructor succeeds (it does not throw), the new line's Units is greater than zero, for every product id, name, price, discount, picture and requested unit count. 2) AddUnits called with a negative count always throws and never produces a changed line. 3) If a line has at least one unit and AddUnits succeeds, the line still has at least one unit, provided the new total fits in a C# int (A1). 4) Without A1 the same claim is stated for any line whose Units is a valid int; it is expected to be false as the code stands, because Units += units is unchecked int arithmetic and wraps to a negative number past 2147483647 (for example 2147483647 + 1), so the refutation is listed too. Modelling notes: inputs are unbounded integers, a superset of what C# can pass; the decimal price and discount are modelled as exact integers, so decimal rounding and decimal overflow (which throws) are not modelled; they only decide whether the price check throws and never change Units.",
+  "assumptions": [
+    {
+      "formal": "A1",
+      "text": "The line's current Units plus the units being added is at most 2147483647, the largest C# int, so the addition does not wrap around.",
+      "enforced": "no: OrderItem.AddUnits only rejects negative counts and the project does not enable checked arithmetic; Order.AddOrderItem passes the count through unchanged."
+    }
+  ]
+}
