@@ -51,8 +51,8 @@ jobs:
   pipeline:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
+    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
       with:
         node-version: 20.x
     - uses: ./.github/actions/setup-factory
@@ -60,7 +60,7 @@ jobs:
         token: ${{ secrets.FACTORY_TOKEN }}
     - name: Generated files are in step (never edited by hand)
       run: factory check
-    - name: Configured models are allowed (agent.allowedModels)
+    - name: Every agent names a pool entry (models.pool)
       run: factory models check
     - name: "Toolchain (yours: .github/actions/factory-toolchain), for a stack published from the application"
       if: hashFiles('.factory/stack/**') != '' && hashFiles('.github/actions/factory-toolchain/action.yml') != ''
@@ -83,8 +83,8 @@ jobs:
     # (hashFiles is only available in step conditions, so each step checks for the policy.)
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-node@v4
+    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
       if: hashFiles('.factory/policy/policy.yaml') != ''
       with:
         node-version: 20.x
@@ -109,10 +109,10 @@ jobs:
     # The repository's linters (precheck.lint) on the lines this pull request changes.
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       with:
         fetch-depth: 0
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
       with:
         node-version: 20.x
     - uses: ./.github/actions/setup-factory

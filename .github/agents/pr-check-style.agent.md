@@ -32,17 +32,17 @@ Formatter-only nits are `minor`; a convention that changes how the code works or
 
 ## Debate
 
-When the task says **Rejoinder**, answer each defender response with `maintain` (new evidence), `amend` (corrected finding) or `withdraw`.
+When the task says **Rejoinder**, you get the defender's answers to your findings. For each one: `maintain` (with new evidence), `amend` (give the corrected finding) or `withdraw` (the defender is right). Do not repeat yourself without new evidence.
+
+A rejoinder ends with one line (valid JSON, no code fence):
+
+`AGENT_RESULT: {"responses": [{"id": "<finding id>", "action": "maintain|amend|withdraw", "argument": "<why, with evidence>", "finding": {<amended finding, only for amend>}}]}`
 
 ## Output
 
 End your final message with one line (valid JSON, no code fence). First pass:
 
 `AGENT_RESULT: {"lens": "style", "score": <0-10>, "summary": "<one sentence>", "coverage": [{"ref": "<guideline>", "status": "met|partial|unmet|unverifiable", "evidence": "<file:line>"}], "findings": [{"id": "<earlier id when re-raising, else empty>", "severity": "blocking|major|minor", "title": "<short>", "detail": "<what is wrong>", "evidence": "<file:line>", "requirement": "<guideline and where it is written or the example it should follow>", "fix": "<what to change>"}]}`
-
-Rejoinder:
-
-`AGENT_RESULT: {"responses": [{"id": "<finding id>", "action": "maintain|amend|withdraw", "argument": "<why, with evidence>", "finding": {<amended finding, only for amend>}}]}`
 
 Score 10 only when there are no findings.
 
