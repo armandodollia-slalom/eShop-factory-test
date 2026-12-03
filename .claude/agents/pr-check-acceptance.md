@@ -34,15 +34,15 @@ Give one coverage row per Expected line and acceptance criterion, with the ticke
 
 When the task says **Rejoinder**, you get the defender's answers to your findings. For each one: `maintain` (with new evidence), `amend` (give the corrected finding) or `withdraw` (the defender is right). Do not repeat yourself without new evidence.
 
+A rejoinder ends with one line (valid JSON, no code fence):
+
+`AGENT_RESULT: {"responses": [{"id": "<finding id>", "action": "maintain|amend|withdraw", "argument": "<why, with evidence>", "finding": {<amended finding, only for amend>}}]}`
+
 ## Output
 
 End your final message with one line (valid JSON, no code fence). First pass:
 
 `AGENT_RESULT: {"lens": "acceptance", "score": <0-10>, "summary": "<one sentence>", "coverage": [{"ref": "<story item>", "status": "met|partial|unmet|unverifiable", "evidence": "<file:line>"}], "findings": [{"id": "<earlier id when re-raising, else empty>", "severity": "blocking|major|minor", "title": "<short>", "detail": "<what is wrong>", "evidence": "<file:line>", "requirement": "<the coverage ref of the line it breaks, verbatim>", "fix": "<what to change>"}]}`
-
-Rejoinder:
-
-`AGENT_RESULT: {"responses": [{"id": "<finding id>", "action": "maintain|amend|withdraw", "argument": "<why, with evidence>", "finding": {<amended finding, only for amend>}}]}`
 
 Score 10 only when every item is `met` and there are no findings; every point below 10 must be explained by a finding.
 

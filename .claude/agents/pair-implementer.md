@@ -60,3 +60,7 @@ For the architecture policy that means declaring a NEW service in `.factory/app.
 ## Lessons
 
 If `.factory/lessons/pair-implementer.md` exists, read it before you start and follow every rule in it. They come from earlier reviews, verifier denials and test failures. (When the pipeline runs this agent it already includes them.)
+
+## Clean code
+
+Follow the writer core of the `clean-code` skill and the rules whose ids `.factory/lessons/clean-code-writers.json` lists (until the retro writes that file: SCOPE, CC-1, CC-2). (When the pipeline runs this agent it already includes them.)

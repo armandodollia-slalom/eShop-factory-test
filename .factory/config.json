@@ -161,125 +161,133 @@
     },
     "maxConcurrentAgents": 8,
     "maxAgentRunsPerStory": 48,
-    "storyWallClockSec": 18000
+    "storyWallClockSec": 18000,
+    "subtaskModels": [
+      "opus",
+      "opus-copilot"
+    ],
+    "maxCouncilRounds": 3,
+    "councilPassScore": 9
   },
-  "precheck": {
-    "lint": {
-      ".cs": [
-        "dotnet",
-        "format",
-        "eShop.Web.slnf",
-        "--verify-no-changes",
-        "--include",
-        "{files}"
-      ],
-      ".md": [
-        "node_modules/.bin/markdownlint",
-        "{files}"
-      ],
-      ".ts": [
-        "node",
-        "{packs}/typescript/lint/eslint.mjs",
-        "{files}"
-      ],
-      ".tsx": [
-        "node",
-        "{packs}/typescript/lint/eslint.mjs",
-        "{files}"
-      ],
-      ".js": [
-        "node",
-        "{packs}/typescript/lint/eslint.mjs",
-        "{files}"
-      ],
-      ".mjs": [
-        "node",
-        "{packs}/typescript/lint/eslint.mjs",
-        "{files}"
-      ],
-      ".cjs": [
-        "node",
-        "{packs}/typescript/lint/eslint.mjs",
-        "{files}"
-      ],
-      ".jsx": [
-        "node",
-        "{packs}/typescript/lint/eslint.mjs",
-        "{files}"
-      ]
-    },
-    "fix": {
-      ".cs": [
-        "dotnet",
-        "format",
-        "eShop.Web.slnf",
-        "--include",
-        "{files}"
-      ],
-      ".md": [
-        "node_modules/.bin/markdownlint",
-        "--fix",
-        "{files}"
-      ],
-      ".ts": [
-        "node",
-        "{packs}/typescript/lint/eslint.mjs",
-        "--fix",
-        "{files}"
-      ],
-      ".tsx": [
-        "node",
-        "{packs}/typescript/lint/eslint.mjs",
-        "--fix",
-        "{files}"
-      ],
-      ".js": [
-        "node",
-        "{packs}/typescript/lint/eslint.mjs",
-        "--fix",
-        "{files}"
-      ],
-      ".mjs": [
-        "node",
-        "{packs}/typescript/lint/eslint.mjs",
-        "--fix",
-        "{files}"
-      ],
-      ".cjs": [
-        "node",
-        "{packs}/typescript/lint/eslint.mjs",
-        "--fix",
-        "{files}"
-      ],
-      ".jsx": [
-        "node",
-        "{packs}/typescript/lint/eslint.mjs",
-        "--fix",
-        "{files}"
-      ]
-    },
-    "testRunners": [
-      "dotnet",
-      {
-        "use": "playwright/playwright",
-        "run": [
-          "npx",
-          "playwright",
-          "test",
-          "-c",
-          "playwright.teststack.config.ts",
-          "--grep",
-          "{casePrefix}",
+  "featureVerification": {
+    "precheck": {
+      "lint": {
+        ".cs": [
+          "dotnet",
+          "format",
+          "eShop.Web.slnf",
+          "--verify-no-changes",
+          "--include",
           "{files}"
         ],
-        "roots": [
-          "e2e/teststack"
+        ".md": [
+          "node_modules/.bin/markdownlint",
+          "{files}"
         ],
-        "match": [
-          "e2e/teststack/**/*.spec.ts"
+        ".ts": [
+          "node",
+          "{packs}/typescript/lint/eslint.mjs",
+          "{files}"
+        ],
+        ".tsx": [
+          "node",
+          "{packs}/typescript/lint/eslint.mjs",
+          "{files}"
+        ],
+        ".js": [
+          "node",
+          "{packs}/typescript/lint/eslint.mjs",
+          "{files}"
+        ],
+        ".mjs": [
+          "node",
+          "{packs}/typescript/lint/eslint.mjs",
+          "{files}"
+        ],
+        ".cjs": [
+          "node",
+          "{packs}/typescript/lint/eslint.mjs",
+          "{files}"
+        ],
+        ".jsx": [
+          "node",
+          "{packs}/typescript/lint/eslint.mjs",
+          "{files}"
         ]
-      }
-    ]
+      },
+      "fix": {
+        ".cs": [
+          "dotnet",
+          "format",
+          "eShop.Web.slnf",
+          "--include",
+          "{files}"
+        ],
+        ".md": [
+          "node_modules/.bin/markdownlint",
+          "--fix",
+          "{files}"
+        ],
+        ".ts": [
+          "node",
+          "{packs}/typescript/lint/eslint.mjs",
+          "--fix",
+          "{files}"
+        ],
+        ".tsx": [
+          "node",
+          "{packs}/typescript/lint/eslint.mjs",
+          "--fix",
+          "{files}"
+        ],
+        ".js": [
+          "node",
+          "{packs}/typescript/lint/eslint.mjs",
+          "--fix",
+          "{files}"
+        ],
+        ".mjs": [
+          "node",
+          "{packs}/typescript/lint/eslint.mjs",
+          "--fix",
+          "{files}"
+        ],
+        ".cjs": [
+          "node",
+          "{packs}/typescript/lint/eslint.mjs",
+          "--fix",
+          "{files}"
+        ],
+        ".jsx": [
+          "node",
+          "{packs}/typescript/lint/eslint.mjs",
+          "--fix",
+          "{files}"
+        ]
+      },
+      "testRunners": [
+        "dotnet",
+        {
+          "use": "playwright/playwright",
+          "run": [
+            "npx",
+            "playwright",
+            "test",
+            "-c",
+            "playwright.teststack.config.ts",
+            "--grep",
+            "{casePrefix}",
+            "{files}"
+          ],
+          "roots": [
+            "e2e/teststack"
+          ],
+          "match": [
+            "e2e/teststack/**/*.spec.ts"
+          ]
+        }
+      ]
+    }
   },
   "implExclude": [
     ".factory",
@@ -342,30 +350,6 @@
       ]
     }
   },
-  "agent": {
-    "cli": "claude",
-    "allowedModels": [
-      "opus",
-      "sonnet",
-      "sol"
-    ],
-    "models": {
-      "default": "opus",
-      "automation": "opus",
-      "escalationQuestions": "opus"
-    }
-  },
-  "modelClasses": {
-    "small": "opus",
-    "medium": "opus"
-  },
-  "prCheck": {
-    "models": {
-      "claude": {
-        "style": "opus"
-      }
-    }
-  },
   "metrics": {
     "sink": {
       "type": "directory",
@@ -379,74 +363,6 @@
       "evidence": "summary"
     }
   },
-  "council": {
-    "passScore": 9,
-    "blockOn": "any",
-    "onUnavailable": "fail",
-    "members": [
-      {
-        "name": "opus",
-        "cli": "claude",
-        "model": "opus",
-        "effort": "high",
-        "lens": "correctness"
-      },
-      {
-        "name": "sol",
-        "cli": "codex",
-        "model": "sol",
-        "effort": "high",
-        "lens": "correctness",
-        "env": {
-          "CODEX_HOME": "~/.codex-personal"
-        }
-      }
-    ],
-    "stages": {
-      "pairVerify": {
-        "rounds": 3,
-        "lenses": {
-          "opus": "correctness",
-          "sol": "rewrite"
-        }
-      },
-      "pairUiVerify": {
-        "rounds": 3,
-        "lenses": {
-          "opus": "ui",
-          "sol": "correctness"
-        }
-      },
-      "review": {
-        "rounds": 5,
-        "lenses": {
-          "opus": "acceptance",
-          "sol": "correctness"
-        }
-      },
-      "testPlan": {
-        "rounds": 5,
-        "lenses": {
-          "opus": "acceptance",
-          "sol": "test-value"
-        }
-      },
-      "testAutomation": {
-        "rounds": 5,
-        "lenses": {
-          "opus": "acceptance",
-          "sol": "test-value"
-        }
-      },
-      "prCheck": {
-        "rounds": 6,
-        "lenses": {
-          "opus": "rewrite",
-          "sol": "test-value"
-        }
-      }
-    }
-  },
   "analysis": {
     "vars": {
       "solution": "eShop.Web.slnf"
@@ -458,5 +374,69 @@
         ]
       }
     }
+  },
+  "models": {
+    "pool": [
+      {
+        "name": "opus",
+        "cli": "claude",
+        "model": "claude-opus-5-5",
+        "effort": "high"
+      },
+      {
+        "name": "sonnet",
+        "cli": "claude",
+        "model": "claude-sonnet-5-5",
+        "effort": "medium"
+      },
+      {
+        "name": "sol",
+        "cli": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "env": {
+          "CODEX_HOME": "~/.codex-personal"
+        }
+      },
+      {
+        "name": "opus-copilot",
+        "cli": "copilot",
+        "model": "claude-opus-5.5",
+        "effort": "high"
+      },
+      {
+        "name": "sol-copilot",
+        "cli": "copilot",
+        "model": "gpt-6.1-sol",
+        "effort": "high"
+      }
+    ],
+    "agents": {
+      "default": "opus",
+      "test-automation": "opus",
+      "escalation-questions": "opus",
+      "pr-check-style": "opus"
+    }
+  },
+  "architectureReview": {
+    "maxCouncilRounds": 5,
+    "councilPassScore": 9
+  },
+  "testPlan": {
+    "maxCouncilRounds": 5,
+    "councilPassScore": 9
+  },
+  "testAutomation": {
+    "maxCouncilRounds": 5,
+    "councilPassScore": 9
+  },
+  "prCheck": {
+    "maxCouncilRounds": 6,
+    "councilPassScore": 9
+  },
+  "council": {
+    "members": 2,
+    "blockQuorum": "any",
+    "onUnavailable": "fail"
   }
 }

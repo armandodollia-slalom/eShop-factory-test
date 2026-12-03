@@ -13,7 +13,7 @@
       ],
       "fetchDepth": 0,
       "toolchain": false,
-      "timeoutMin": 30,
+      "timeoutSec": 1800,
       "description": null
     },
     {
@@ -29,7 +29,7 @@
       ],
       "fetchDepth": 0,
       "toolchain": true,
-      "timeoutMin": 30,
+      "timeoutSec": 1800,
       "description": null
     },
     {
@@ -44,7 +44,7 @@
       ],
       "fetchDepth": 0,
       "toolchain": false,
-      "timeoutMin": 45,
+      "timeoutSec": 2700,
       "description": null
     },
     {
@@ -60,7 +60,7 @@
       ],
       "fetchDepth": 0,
       "toolchain": false,
-      "timeoutMin": 30,
+      "timeoutSec": 1800,
       "description": null
     }
   ],
@@ -583,6 +583,9 @@
     }
   },
   "vars": {
+    "minTokens": "50",
+    "maxCyclomatic": "15",
+    "maxFunctionLines": "100",
     "solution": "eShop.Web.slnf"
   }
 }
