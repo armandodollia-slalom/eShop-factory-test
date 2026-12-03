@@ -8,8 +8,8 @@ verified-at: "2026-12-03T06:37:47.221Z"
 verified-by: test-planner@7621e122/council
 automation-sha: 30aa8e03a6d4
 automation-plan-sha: 76830ad141e4
-automation-score: 10
-automation-verified-at: "2026-12-03T10:17:31.603Z"
+automation-score: 9.5
+automation-verified-at: "2026-12-03T10:24:40.481Z"
 ---
 # Test plan: BUG-60 [BE - Catalog API] - Asking the catalog for a page number that is negative or too large answers with a server error
 
